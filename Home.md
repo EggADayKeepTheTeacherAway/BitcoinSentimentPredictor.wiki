@@ -14,3 +14,8 @@ Historical Bitcoin data CoinGecko API
 2. Get the last 30 days of Bitcoin prices.
 3. Get the Reddit post related to Bitcoin.
 4. Analyze the sentiment of provided text using NLTK's VADER sentiment analyzer.
+
+## Documentation
+* [[Test Planning]]
+* [[Test Scenario]]
+
