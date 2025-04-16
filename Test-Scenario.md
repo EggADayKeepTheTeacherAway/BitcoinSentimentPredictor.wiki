@@ -1,14 +1,18 @@
 # Test Scenarios for Bitcoin Sentiment Predictor
 
 **Scenario TS-001:** Bitcoin API Validation
+
 **Feature/Module:** Bitcoin Price History
+
 **Priority:** Critical
+
 **Preconditions:**
 
 1. The API server is running
 2. Coingecko API is working fine
 
 **Test Steps:**
+
 1. Send a GET request to /bitcoin
 2. Assert response status code is 200
 3. Validate that the response is a list
@@ -28,8 +32,11 @@ Bitcoin API availability
 
 
 **Scenario TS-002:** Reddit API Validation
+
 **Feature/Module:** Reddit Posts that relate to Bitcoin
+
 **Priority:** Critical
+
 **Preconditions:**
 
 1. The API server is running
@@ -64,8 +71,11 @@ The API returns a structured list of Reddit posts related to Bitcoin with all ex
 
 
 **Scenario TS-003:** Sentiment Analysis API Validation
+
 **Feature/Module:** Sentiment Analysis
+
 **Priority:** Critical
+
 **Preconditions:**
 1. The API server is running
 2. nltk and vader_lexicon are downloaded and imported properly
@@ -91,7 +101,9 @@ The API returns the correct sentiment classification and score for the input tex
 
 
 **Scenario TS-004:** Bitcoin model prediction API Validation
+
 **Feature/Module:** Bitcoin model predict result
+
 **Priority:** Critical
 
 **Preconditions:**
@@ -117,8 +129,11 @@ Nothing
 <hr/>
 
 **Scenario TS-005:** Navigation Bar Routing Validation
+
 **Feature/Module:** UI Navigation
+
 **Priority:** Critical
+
 **Preconditions:**
 
 Website Server is running
@@ -140,8 +155,11 @@ Playwright is working as expected
 <hr/>
 
 **Scenario TS-006:** Bitcoin Dashboard - Refresh Data Button Validation
+
 **Feature/Module:** Bitcoin Dashboard
+
 **Priority:** High
+
 **Preconditions:**
 
 1. Website server is running
@@ -177,8 +195,11 @@ Playwright is working as expected
 
 
 **Scenario TS-007:** Sentiment Analysis - Submit SentimentText  
+
 **Feature/Module:** Sentiment Analysis Page  
+
 **Priority:** High  
+
 **Preconditions:**  
 1. Website server is running  
 2. Sentiment API is operational  
@@ -200,8 +221,11 @@ User sees the sentiment result ("positive", "neutral", or "negative") and the co
 <hr/>
 
 **Scenario TS-008:** Sentiment Analysis - Next Post Button  
+
 **Feature/Module:** Sentiment Analysis Page  
+
 **Priority:** Medium  
+
 **Preconditions:**  
 1. Website server is running  
 2. /reddit API is available and returning posts  
@@ -224,8 +248,11 @@ Each click on "Next Post" loads a different Reddit post from the `/reddit` API
 <hr/>
 
 **Scenario TS-009:** API Documentation - Endpoint Execution Validation  
+
 **Feature/Module:** API Documentation Page 
+
 **Priority:** High  
+
 **Preconditions:**  
 1. The website server is running  
 2. The API documentation page is accessible  
@@ -251,8 +278,10 @@ API endpoints return data as expected
 
 <hr/>
 
-**Scenario TS-010:** Sentiment Analysis API - Score Accuracy  
+**Scenario TS-010:** Sentiment Analysis API - Score Accuracy 
+ 
 **Feature/Module:** Sentiment Analysis  
+
 **Priority:** Critical  
 
 **Preconditions:**  
@@ -281,7 +310,9 @@ Sentiment scoring by `SentimentIntensityAnalyzer` reflects expected results.
 
 
 **Scenario TS-011:** Sentiment Analysis API - Missing or Invalid Input Handling  
+
 **Feature/Module:** Sentiment Analysis  
+
 **Priority:** High  
 
 **Preconditions:**  
