@@ -223,3 +223,86 @@ Each click on "Next Post" loads a different Reddit post from the `/reddit` API
 2. The random post selector works correctly  
 
 <hr/>
+
+**Scenario TS-009:** API Documentation - Endpoint Execution Validation  
+**Feature/Module:** API Documentation Page 
+**Priority:** High  
+**Preconditions:**  
+1. The website server is running  
+2. The API documentation page is accessible  
+3. API server is operational, and all endpoints are reachable  
+
+**Test Steps:**  
+1. Navigate to the API documentation page  
+2. For each available endpoint:  
+   1. Expand the endpoint section by clicking the expander  
+   2. If parameters are required, fill them with valid values  
+   3. Click the "Execute" button  
+   4. Wait for the response panel to show results  
+
+3. Confirm that:  
+   * The response panel displays a status code (e.g., 200)  
+   * The response body is shown correctly  
+
+**Expected Results:**  
+All endpoints return a valid response and are executable through the documentation interface  
+
+**Dependencies:**  
+API endpoints return data as expected  
+
+<hr/>
+
+**Scenario TS-010:** Sentiment Analysis API - Score Accuracy  
+**Feature/Module:** Sentiment Analysis  
+**Priority:** Critical  
+
+**Preconditions:**  
+1. The API server is running  
+2. nltk and vader_lexicon are downloaded and imported properly  
+
+**Test Steps:**  
+1. Send a GET request to `/sentiment?text=Bitcoin%20is%20increasing%20I'm%20very%20happy`  
+   * Assert response status is 200  
+   * Assert result is `"positive"`  
+2. Send a GET request to `/sentiment?text=I%20hate%20bitcoin`  
+   * Assert response status is 200  
+   * Assert result is `"negative"`  
+3. Send a GET request to `/sentiment?text=bitcorn`  
+   * Assert response status is 200  
+   * Assert result is `"neutral"`  
+
+**Expected Results:**  
+The API returns correct sentiment classification for well-known test inputs.  
+
+**Dependencies:**  
+Sentiment scoring by `SentimentIntensityAnalyzer` reflects expected results.
+
+
+<hr/>
+
+
+**Scenario TS-011:** Sentiment Analysis API - Missing or Invalid Input Handling  
+**Feature/Module:** Sentiment Analysis  
+**Priority:** High  
+
+**Preconditions:**  
+1. The API server is running  
+
+**Test Steps:**  
+1. Send a GET request to `/sentiment` without any query parameters  
+   * Assert response status is 422  
+   * Assert error message indicates missing `text` query parameter  
+2. Send a GET request to `/sentiment?text=` (empty text)  
+   * Assert response status is 200  
+   * Assert result is `"neutral"`  
+3. Send a GET request to `/sentiment?text=123456`  
+   * Assert response status is 200  
+   * Assert result is `"neutral"` or valid result for non-sentimental numeric input  
+
+**Expected Results:**  
+* The API provides appropriate error messages for missing inputs  
+* Empty or numeric inputs are handled gracefully  
+
+**Dependencies:**  
+FastAPI query validation  
+
