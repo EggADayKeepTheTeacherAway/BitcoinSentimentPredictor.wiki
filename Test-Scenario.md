@@ -76,7 +76,6 @@ The API returns a structured list of Reddit posts related to Bitcoin with all ex
 3. Validate that the response JSON contains:
 4. "result" as one of ["positive", "neutral", "negative"]
 5. "score" is a dictionary with keys: neg, neu, pos, compound
-6. Test with clearly positive, negative, and neutral text to verify output
 
 
 **Expected Results:**
