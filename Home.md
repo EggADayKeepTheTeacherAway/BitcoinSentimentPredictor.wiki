@@ -18,4 +18,6 @@ Historical Bitcoin data CoinGecko API
 ## Documentation
 * [[Test Planning]]
 * [[Test Scenario]]
+* [[Test Case]]
+
 
