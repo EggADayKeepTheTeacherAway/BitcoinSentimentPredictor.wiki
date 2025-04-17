@@ -122,180 +122,6 @@
 - Direction is provided as a string
 - Confidence is provided as a numeric value
 
-## Component Tests (test_component.py)
-
-### Test Case ID: COMP-001
-**Title:** Bitcoin Dashboard Refresh Functionality  
-**Description:** Validates that the Bitcoin dashboard refresh button updates data
-
-**Preconditions:**
-1. Website server is running at http://localhost:8501
-2. API server is running at http://127.0.0.1:6969
-
-**Test Steps:**
-
-| # | Action | Expected Result | Status |
-|---|--------|----------------|--------|
-| 1 | Navigate to the website homepage | Page loads successfully | pass |
-| 2 | Click on the Bitcoin dashboard in the navigation bar | Bitcoin dashboard page loads | pass |
-| 3 | Note the timestamp in the caption container | Initial timestamp is recorded | pass |
-| 4 | Wait 3 seconds | | pass |
-| 5 | Click the refresh button | Page refreshes data | pass |
-| 6 | Wait for new data to load | | pass |
-| 7 | Note the new timestamp | New timestamp is recorded | pass |
-| 8 | Compare timestamps | New timestamp is at least 3 seconds newer than original | pass |
-
-**Test Data:**
-- No specific input data required
-
-**Expected Results:**
-- Refresh button triggers data update
-- Timestamp updates to reflect new data load time
-
----
-
-### Test Case ID: COMP-002
-**Title:** Sentiment Analysis - Positive Text Submission  
-**Description:** Validates sentiment analysis for positive text input
-
-**Preconditions:**
-1. Website server is running at http://localhost:8501
-2. API server is running at http://127.0.0.1:6969
-
-**Test Steps:**
-
-| # | Action | Expected Result | Status |
-|---|--------|----------------|--------|
-| 1 | Navigate to the website homepage | Page loads successfully | pass |
-| 2 | Click on Sentiment Analysis in the navigation bar | Sentiment Analysis page loads | pass |
-| 3 | Enter "I love Bitcoin" in the text input field | Text is entered in the field | pass |
-| 4 | Click the Submit button | Form is submitted | pass |
-| 5 | Wait for the result to appear | A green result indicator appears | pass |
-| 6 | Verify that the result is displayed with green styling | Result is displayed with positive (green) styling | pass |
-
-**Test Data:**
-- Input text: "I love Bitcoin"
-
-**Expected Results:**
-- Text is classified as positive sentiment
-- Result is displayed with green styling
-
----
-
-### Test Case ID: COMP-003
-**Title:** Sentiment Analysis - Negative Text Submission  
-**Description:** Validates sentiment analysis for negative text input
-
-**Preconditions:**
-1. Website server is running at http://localhost:8501
-2. API server is running at http://127.0.0.1:6969
-
-**Test Steps:**
-
-| # | Action | Expected Result | Status |
-|---|--------|----------------|--------|
-| 1 | Navigate to the website homepage | Page loads successfully | pass |
-| 2 | Click on Sentiment Analysis in the navigation bar | Sentiment Analysis page loads | pass |
-| 3 | Enter "I hate you" in the text input field | Text is entered in the field | pass |
-| 4 | Click the Submit button | Form is submitted | pass |
-| 5 | Wait for the result to appear | A red result indicator appears | pass |
-| 6 | Verify that the result is displayed with red styling | Result is displayed with negative (red) styling | pass |
-
-**Test Data:**
-- Input text: "I hate you"
-
-**Expected Results:**
-- Text is classified as negative sentiment
-- Result is displayed with red styling
-
----
-
-### Test Case ID: COMP-004
-**Title:** Sentiment Analysis - Neutral Text Submission  
-**Description:** Validates sentiment analysis for neutral text input
-
-**Preconditions:**
-1. Website server is running at http://localhost:8501
-2. API server is running at http://127.0.0.1:6969
-
-**Test Steps:**
-
-| # | Action | Expected Result | Status |
-|---|--------|----------------|--------|
-| 1 | Navigate to the website homepage | Page loads successfully | pass |
-| 2 | Click on Sentiment Analysis in the navigation bar | Sentiment Analysis page loads | pass |
-| 3 | Enter "Banana" in the text input field | Text is entered in the field | pass |
-| 4 | Click the Submit button | Form is submitted | pass |
-| 5 | Wait for the result to appear | A gray result indicator appears | pass |
-| 6 | Verify that the result is displayed with gray styling | Result is displayed with neutral (gray) styling | pass |
-
-**Test Data:**
-- Input text: "Banana"
-
-**Expected Results:**
-- Text is classified as neutral sentiment
-- Result is displayed with gray styling
-
----
-
-### Test Case ID: COMP-005
-**Title:** Sentiment Analysis - Next Post Functionality  
-**Description:** Validates the "Next Post" button loads different Reddit posts
-
-**Preconditions:**
-1. Website server is running at http://localhost:8501
-2. API server is running at http://127.0.0.1:6969
-
-**Test Steps:**
-
-| # | Action | Expected Result | Status |
-|---|--------|----------------|--------|
-| 1 | Navigate to the website homepage | Page loads successfully | pass |
-| 2 | Click on Sentiment Analysis in the navigation bar | Sentiment Analysis page loads | pass |
-| 3 | Record the title of the current post | Initial post title is recorded | pass |
-| 4 | Click the "Next Post" button | A new post loads | pass |
-| 5 | Click the "Next Post" button again | Another new post loads | pass |
-| 6 | Compare the current title with the initial title | Titles are different, confirming post changed | pass |
-
-**Test Data:**
-- No specific input data required
-
-**Expected Results:**
-- Next Post button loads different Reddit posts
-- Post titles change with each click
-
----
-
-### Test Case ID: COMP-006
-**Title:** API Documentation - Endpoint Execution  
-**Description:** Validates the API documentation execute buttons for all endpoints
-
-**Preconditions:**
-1. Website server is running at http://localhost:8501
-2. API server is running at http://127.0.0.1:6969
-
-**Test Steps:**
-
-| # | Action | Expected Result | Status |
-|---|--------|----------------|--------|
-| 1 | Navigate to the website homepage | Page loads successfully | pass |
-| 2 | Click on API in the navigation bar | API Documentation page loads | pass |
-| 3 | Wait for all expanders to load | Expanders are displayed | |
-| 4 | Click on each expander to open it | Each expander opens, showing endpoint details | pass |
-| 5 | For the Reddit endpoint, enter "2" in the limit field | Value is entered | |
-| 6 | For the Sentiment endpoint, enter "I love you" in the text field | Value is entered | pass |
-| 7 | Click each Execute button | API requests are sent | pass |
-| 8 | Wait for JSON responses to appear | JSON response appears for each endpoint | pass |
-| 9 | Verify that each response contains valid data | Each response contains the expected data structure | pass |
-
-**Test Data:**
-- Reddit limit: "2"
-- Sentiment text: "I love you"
-
-**Expected Results:**
-- All API endpoints can be executed from the documentation page
-- JSON responses appear with valid data
-
 ## End-to-End Tests (test_end_to_end.py)
 
 ### Test Case ID: E2E-001
@@ -336,6 +162,180 @@
 - All pages can be accessed through navigation
 - Key features on each page function correctly
 - Screenshots are captured for verification
+
+---
+
+### Test Case ID: E2E-002
+**Title:** Bitcoin Dashboard Refresh Functionality  
+**Description:** Validates that the Bitcoin dashboard refresh button updates data
+
+**Preconditions:**
+1. Website server is running at http://localhost:8501
+2. API server is running at http://127.0.0.1:6969
+
+**Test Steps:**
+
+| # | Action | Expected Result | Status |
+|---|--------|----------------|--------|
+| 1 | Navigate to the website homepage | Page loads successfully | pass |
+| 2 | Click on the Bitcoin dashboard in the navigation bar | Bitcoin dashboard page loads | pass |
+| 3 | Note the timestamp in the caption container | Initial timestamp is recorded | pass |
+| 4 | Wait 3 seconds | | pass |
+| 5 | Click the refresh button | Page refreshes data | pass |
+| 6 | Wait for new data to load | | pass |
+| 7 | Note the new timestamp | New timestamp is recorded | pass |
+| 8 | Compare timestamps | New timestamp is at least 3 seconds newer than original | pass |
+
+**Test Data:**
+- No specific input data required
+
+**Expected Results:**
+- Refresh button triggers data update
+- Timestamp updates to reflect new data load time
+
+---
+
+### Test Case ID: E2E-003
+**Title:** Sentiment Analysis - Positive Text Submission  
+**Description:** Validates sentiment analysis for positive text input
+
+**Preconditions:**
+1. Website server is running at http://localhost:8501
+2. API server is running at http://127.0.0.1:6969
+
+**Test Steps:**
+
+| # | Action | Expected Result | Status |
+|---|--------|----------------|--------|
+| 1 | Navigate to the website homepage | Page loads successfully | pass |
+| 2 | Click on Sentiment Analysis in the navigation bar | Sentiment Analysis page loads | pass |
+| 3 | Enter "I love Bitcoin" in the text input field | Text is entered in the field | pass |
+| 4 | Click the Submit button | Form is submitted | pass |
+| 5 | Wait for the result to appear | A green result indicator appears | pass |
+| 6 | Verify that the result is displayed with green styling | Result is displayed with positive (green) styling | pass |
+
+**Test Data:**
+- Input text: "I love Bitcoin"
+
+**Expected Results:**
+- Text is classified as positive sentiment
+- Result is displayed with green styling
+
+---
+
+### Test Case ID: E2E-004
+**Title:** Sentiment Analysis - Negative Text Submission  
+**Description:** Validates sentiment analysis for negative text input
+
+**Preconditions:**
+1. Website server is running at http://localhost:8501
+2. API server is running at http://127.0.0.1:6969
+
+**Test Steps:**
+
+| # | Action | Expected Result | Status |
+|---|--------|----------------|--------|
+| 1 | Navigate to the website homepage | Page loads successfully | pass |
+| 2 | Click on Sentiment Analysis in the navigation bar | Sentiment Analysis page loads | pass |
+| 3 | Enter "I hate you" in the text input field | Text is entered in the field | pass |
+| 4 | Click the Submit button | Form is submitted | pass |
+| 5 | Wait for the result to appear | A red result indicator appears | pass |
+| 6 | Verify that the result is displayed with red styling | Result is displayed with negative (red) styling | pass |
+
+**Test Data:**
+- Input text: "I hate you"
+
+**Expected Results:**
+- Text is classified as negative sentiment
+- Result is displayed with red styling
+
+---
+
+### Test Case ID: E2E-005
+**Title:** Sentiment Analysis - Neutral Text Submission  
+**Description:** Validates sentiment analysis for neutral text input
+
+**Preconditions:**
+1. Website server is running at http://localhost:8501
+2. API server is running at http://127.0.0.1:6969
+
+**Test Steps:**
+
+| # | Action | Expected Result | Status |
+|---|--------|----------------|--------|
+| 1 | Navigate to the website homepage | Page loads successfully | pass |
+| 2 | Click on Sentiment Analysis in the navigation bar | Sentiment Analysis page loads | pass |
+| 3 | Enter "Banana" in the text input field | Text is entered in the field | pass |
+| 4 | Click the Submit button | Form is submitted | pass |
+| 5 | Wait for the result to appear | A gray result indicator appears | pass |
+| 6 | Verify that the result is displayed with gray styling | Result is displayed with neutral (gray) styling | pass |
+
+**Test Data:**
+- Input text: "Banana"
+
+**Expected Results:**
+- Text is classified as neutral sentiment
+- Result is displayed with gray styling
+
+---
+
+### Test Case ID: E2E-006
+**Title:** Sentiment Analysis - Next Post Functionality  
+**Description:** Validates the "Next Post" button loads different Reddit posts
+
+**Preconditions:**
+1. Website server is running at http://localhost:8501
+2. API server is running at http://127.0.0.1:6969
+
+**Test Steps:**
+
+| # | Action | Expected Result | Status |
+|---|--------|----------------|--------|
+| 1 | Navigate to the website homepage | Page loads successfully | pass |
+| 2 | Click on Sentiment Analysis in the navigation bar | Sentiment Analysis page loads | pass |
+| 3 | Record the title of the current post | Initial post title is recorded | pass |
+| 4 | Click the "Next Post" button | A new post loads | pass |
+| 5 | Click the "Next Post" button again | Another new post loads | pass |
+| 6 | Compare the current title with the initial title | Titles are different, confirming post changed | pass |
+
+**Test Data:**
+- No specific input data required
+
+**Expected Results:**
+- Next Post button loads different Reddit posts
+- Post titles change with each click
+
+---
+
+### Test Case ID: E2E-007
+**Title:** API Documentation - Endpoint Execution  
+**Description:** Validates the API documentation execute buttons for all endpoints
+
+**Preconditions:**
+1. Website server is running at http://localhost:8501
+2. API server is running at http://127.0.0.1:6969
+
+**Test Steps:**
+
+| # | Action | Expected Result | Status |
+|---|--------|----------------|--------|
+| 1 | Navigate to the website homepage | Page loads successfully | pass |
+| 2 | Click on API in the navigation bar | API Documentation page loads | pass |
+| 3 | Wait for all expanders to load | Expanders are displayed | |
+| 4 | Click on each expander to open it | Each expander opens, showing endpoint details | pass |
+| 5 | For the Reddit endpoint, enter "2" in the limit field | Value is entered | |
+| 6 | For the Sentiment endpoint, enter "I love you" in the text field | Value is entered | pass |
+| 7 | Click each Execute button | API requests are sent | pass |
+| 8 | Wait for JSON responses to appear | JSON response appears for each endpoint | pass |
+| 9 | Verify that each response contains valid data | Each response contains the expected data structure | pass |
+
+**Test Data:**
+- Reddit limit: "2"
+- Sentiment text: "I love you"
+
+**Expected Results:**
+- All API endpoints can be executed from the documentation page
+- JSON responses appear with valid data
 
 ## Negative Tests (test_negative.py)
 
