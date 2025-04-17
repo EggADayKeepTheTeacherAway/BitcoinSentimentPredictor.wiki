@@ -22,5 +22,6 @@ Historical Bitcoin data CoinGecko API
 * [Test Report](https://docs.google.com/document/d/1xROahMo2k2ih049bbzBYEV4q9_9kZ8WYUah8LL1cCDo/edit?usp=sharing)
 
 ## Diagram
-yes
+* [[Sequence Diagram]]
+* [[Use‐Case Diagram]]
 
